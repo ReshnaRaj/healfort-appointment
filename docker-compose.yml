@@ -1,0 +1,19 @@
+# Development database only. Never use these credentials in production.
+name: healforthospital # keeps the existing dev database volume (healforthospital_healfort_mysql)
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: healfort-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_dev_pw
+      MYSQL_DATABASE: healforthospital
+      MYSQL_USER: clinic
+      MYSQL_PASSWORD: clinic_dev_pw
+    ports:
+      - "3317:3306"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--default-time-zone=+00:00"]
+    volumes:
+      - healfort_mysql:/var/lib/mysql
+volumes:
+  healfort_mysql:

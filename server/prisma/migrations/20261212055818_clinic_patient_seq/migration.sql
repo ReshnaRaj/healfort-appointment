@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE `Clinic` ADD COLUMN `patientSeq` INTEGER NOT NULL DEFAULT 0;

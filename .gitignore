@@ -1,0 +1,7 @@
+# Repo-wide ignores. client/ and server/ carry their own .gitignore.
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
